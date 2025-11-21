@@ -1,0 +1,708 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    /* Palette de couleurs "Luxe Sombre" */
+    --bg-color: #0a0a0a;       /* Noir très profond */
+    --text-color: #eaeaea;     /* Blanc cassé élégant */
+    --accent: #d4af37;         /* Or Mat (Metallic Gold) */
+    --line-color: rgba(255, 255, 255, 0.1); /* Lignes subtiles */
+    
+    /* Typographie */
+    --font-main: 'Playfair Display', serif; /* Le "Times" version Haute Couture */
+    --font-body: 'Inter', sans-serif;       /* Pour la lisibilité des paragraphes */
+    
+    /* Espacement Dynamique */
+    --pad-h: 6vw; /* Marge latérale qui s'adapte à l'écran */
+    --header-height: 100px;
+}
+
+/* Mode Clair (si activé via le bouton) */
+[data-theme="light"] {
+    --bg-color: #fdfbf7;       /* Blanc papier journal */
+    --text-color: #1a1a1a;     /* Noir encre */
+    --line-color: rgba(0, 0, 0, 0.1);
+    --accent: #b89f50;         /* Or plus foncé pour le fond clair */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* On cache le curseur natif pour utiliser le nôtre */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden; /* Empêche le scroll horizontal */
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.4s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* =========================================
+   2. CURSEUR PERSONNALISÉ (LUXE)
+   ========================================= */
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--text-color);
+    border-radius: 50%;
+    z-index: 9998;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+    opacity: 0.3;
+}
+
+/* =========================================
+   3. NAVIGATION (MINIMALISTE)
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2.5rem var(--pad-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    mix-blend-mode: difference; /* Permet au texte d'être lisible sur fond noir ET blanc */
+    color: white;
+}
+
+.logo {
+    font-family: var(--font-main);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo .dot {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 500;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: white;
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.btn-contact {
+    border: 1px solid white;
+    padding: 10px 25px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.btn-contact:hover, .btn-contact:hover::after {
+    background: white;
+    color: black;
+    width: 100%;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: none; /* Important pour le custom cursor */
+}
+
+/* Mobile Toggle */
+.mobile-toggle {
+    display: none;
+    cursor: none;
+}
+
+.bar {
+    width: 30px;
+    height: 2px;
+    background-color: white;
+    margin: 6px 0;
+    transition: 0.3s;
+}
+
+/* Menu Mobile Overlay */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-color);
+    z-index: 990;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.mobile-nav.active {
+    transform: translateY(0);
+}
+
+.mobile-nav ul {
+    text-align: center;
+}
+
+.mobile-link {
+    font-family: var(--font-main);
+    font-size: 3rem;
+    display: block;
+    margin: 20px 0;
+    color: var(--text-color);
+}
+
+/* =========================================
+   4. HERO SECTION (TYPOGRAPHIE GÉANTE)
+   ========================================= */
+.hero-section {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--pad-h);
+    overflow: hidden;
+}
+
+.hero-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.hero-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    filter: contrast(1.1) brightness(0.7);
+    animation: slowZoom 20s infinite alternate;
+}
+
+@keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+.label-text {
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.big-title {
+    font-family: var(--font-main);
+    font-size: clamp(3.5rem, 9vw, 9rem); /* Taille fluide énorme */
+    line-height: 0.85;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    color: white;
+}
+
+.big-title .line {
+    display: block;
+}
+
+/* Indentation italique élégante */
+.big-title .indent {
+    font-style: italic;
+    font-family: var(--font-main);
+    margin-left: 12vw; /* Décale la 2ème ligne */
+    color: var(--text-color);
+}
+
+.hero-footer {
+    margin-top: 8vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 2rem;
+}
+
+.hero-desc {
+    max-width: 300px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.scroll-down {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scroll-down .circle {
+    width: 45px;
+    height: 45px;
+    border: 1px solid white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.scroll-down:hover .circle {
+    background: white;
+    color: black;
+}
+
+/* =========================================
+   5. SERVICES (GRILLE ÉDITORIALE)
+   ========================================= */
+.services-section {
+    padding: 10rem var(--pad-h);
+}
+
+.section-header {
+    margin-bottom: 5rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-main);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    font-style: italic;
+    font-family: var(--font-main);
+    color: var(--accent);
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--line-color);
+}
+
+.service-item {
+    padding: 5rem 4rem;
+    border-top: 1px solid var(--line-color);
+    position: relative;
+    transition: background 0.4s;
+}
+
+/* Trait vertical au milieu */
+.service-item:nth-child(odd) {
+    border-right: 1px solid var(--line-color);
+}
+
+.service-item:hover {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.service-item .num {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    opacity: 0.3;
+}
+
+.service-item h3 {
+    font-family: var(--font-main);
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    transition: transform 0.4s, color 0.4s;
+}
+
+.service-item:hover h3 {
+    color: var(--accent);
+    transform: translateX(10px);
+}
+
+.service-item p {
+    font-size: 1rem;
+    line-height: 1.7;
+    opacity: 0.6;
+    max-width: 350px;
+}
+
+.icon-hover {
+    position: absolute;
+    bottom: 5rem;
+    right: 4rem;
+    font-size: 1.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: 0.4s;
+    color: var(--accent);
+}
+
+.service-item:hover .icon-hover {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* =========================================
+   6. ABOUT (LAYOUT SPLIT)
+   ========================================= */
+.about-section {
+    display: flex;
+    width: 100%;
+}
+
+.about-image {
+    width: 45%;
+    height: 100vh;
+    position: sticky; /* L'image reste fixe pendant le scroll */
+    top: 0;
+    overflow: hidden;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(1.1);
+    transition: 0.5s;
+}
+
+.about-section:hover .about-image img {
+    filter: grayscale(0%); /* La couleur revient au survol */
+}
+
+.about-content {
+    width: 55%;
+    padding: 10rem 6vw;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.lead {
+    font-size: 1.4rem;
+    font-family: var(--font-main);
+    font-style: italic;
+    color: var(--accent);
+    margin-bottom: 2rem;
+}
+
+.about-content h2 {
+    font-family: var(--font-main);
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+    font-weight: 400;
+}
+
+.about-content p {
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    line-height: 1.8;
+}
+
+.stats-grid {
+    display: flex;
+    gap: 4rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line-color);
+}
+
+.stat span {
+    font-family: var(--font-main);
+    font-size: 3.5rem;
+    color: var(--text-color);
+    font-weight: 400;
+}
+
+.stat small {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-top: 0.5rem;
+}
+
+/* =========================================
+   7. CONTACT (BRUTALISME)
+   ========================================= */
+.contact-section {
+    padding: 8rem var(--pad-h) 4rem;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+
+/* Texte défilant */
+.marquee {
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 6rem;
+    opacity: 0.05; /* Très subtil */
+    pointer-events: none;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 25s linear infinite;
+    font-family: var(--font-main);
+    font-size: 8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.big-link {
+    font-family: var(--font-main);
+    font-size: clamp(1.8rem, 3vw, 3.5rem);
+    display: block;
+    border-bottom: 1px solid var(--line-color);
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.big-link:hover {
+    color: var(--accent);
+    padding-left: 20px;
+    border-color: var(--accent);
+}
+
+.contact-details address {
+    font-style: normal;
+    opacity: 0.6;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Formulaire Moderne */
+.modern-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.input-group {
+    position: relative;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--line-color);
+    padding: 1rem 0;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    outline: none;
+    resize: none;
+}
+
+.input-group label {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    opacity: 0.5;
+    transition: 0.3s ease;
+    pointer-events: none;
+    font-size: 1rem;
+}
+
+/* Animation du label quand on clique ou écrit */
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label,
+.input-group textarea:focus + label,
+.input-group textarea:not(:placeholder-shown) + label {
+    top: -1rem;
+    font-size: 0.8rem;
+    opacity: 1;
+    color: var(--accent);
+}
+
+.btn-submit {
+    margin-top: 1rem;
+    padding: 1.5rem 0;
+    background: transparent;
+    color: var(--text-color);
+    border: none;
+    border-bottom: 1px solid var(--text-color);
+    font-family: var(--font-body);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: none;
+    text-align: left;
+    transition: 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-submit:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    padding-left: 10px;
+}
+
+/* =========================================
+   8. FOOTER
+   ========================================= */
+footer {
+    padding: 2rem var(--pad-h);
+    border-top: 1px solid var(--line-color);
+    opacity: 0.5;
+    font-size: 0.8rem;
+    margin-top: 2rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    font-family: var(--font-main);
+    font-weight: 700;
+}
+
+/* =========================================
+   9. RESPONSIVE (TABLETTES & MOBILES)
+   ========================================= */
+@media (max-width: 992px) {
+    :root {
+        --pad-h: 5vw;
+    }
+    
+    .big-title .indent {
+        margin-left: 0; /* Annule l'indentation sur petit écran */
+    }
+    
+    .nav-links {
+        display: none; /* Cache le menu desktop */
+    }
+    
+    .mobile-toggle {
+        display: block; /* Affiche le burger */
+    }
+    
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-item:nth-child(odd) {
+        border-right: none;
+    }
+    
+    .about-section {
+        flex-direction: column;
+    }
+    
+    .about-image, .about-content {
+        width: 100%;
+    }
+    
+    .about-image {
+        height: 50vh;
+        position: relative; /* Plus sticky sur mobile */
+    }
+    
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+    
+    .marquee-content {
+        font-size: 4rem;
+    }
+}
