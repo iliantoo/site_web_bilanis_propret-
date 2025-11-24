@@ -8,7 +8,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -16,19 +16,14 @@
 </head>
 <body>
 
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-
     <nav class="navbar">
         <a href="#" class="logo">BILANIS<span class="dot">.</span></a>
         
         <div class="nav-links">
+            <a href="history.html">Qui sommes nous ?</a>
             <a href="#services">Expertise</a>
-            <a href="#about">L'Agence</a>
+            <a href="#ecology">RSE & Écologie</a>
             <a href="#contact" class="btn-contact">Contact</a>
-            <button id="theme-toggle" aria-label="Changer de thème">
-                <i class="fa-solid fa-moon"></i>
-            </button>
         </div>
         
         <div class="mobile-toggle" id="mobile-menu-btn">
@@ -49,7 +44,7 @@
     <main>
         <section id="hero" class="hero-section">
             <div class="hero-bg-wrapper">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop" alt="Bureaux immaculés" class="hero-bg">
+                <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80" alt="Bureaux lumineux et écologiques" class="hero-bg">
                 <div class="overlay"></div>
             </div>
             
@@ -70,39 +65,107 @@
             </div>
         </section>
 
-        <section id="services" class="services-section">
-            <div class="section-header animate-up">
-                <h2>NOS SERVICES</h2>
-                <p>Une approche chirurgicale de la propreté.</p>
+        <!-- Scroll Text Section (Pinned) -->
+        <div class="pinned-scroll-section">
+            <div class="sticky-wrapper">
+                <div class="scroll-text">BILANIS PROPRETÉ — EXPERTISE — QUALITÉ — BILANIS PROPRETÉ — EXPERTISE — QUALITÉ —</div>
             </div>
-            
-            <div class="service-container animate-up">
-                <div class="service-item">
-                    <span class="num">01</span>
-                    <h3>Tertiaire</h3>
-                    <p>Maintenance quotidienne de bureaux et open-spaces. Discrétion absolue et protocoles stricts.</p>
-                    <i class="fa-solid fa-arrow-right icon-hover"></i>
+        </div>
+
+        <section id="services" class="creative-services">
+            <div class="container">
+                <div class="section-header animate-up">
+                    <h2>NOS SERVICES</h2>
+                    <p>Une approche chirurgicale de la propreté.</p>
                 </div>
-                
-                <div class="service-item">
-                    <span class="num">02</span>
-                    <h3>Industriel</h3>
-                    <p>Nettoyage mécanisé, usines et logistique. Gestion des grands volumes et normes de sécurité.</p>
-                    <i class="fa-solid fa-arrow-right icon-hover"></i>
+
+                <div class="services-wrapper">
+                    <!-- Liste des services (Gauche) -->
+                    <div class="services-list">
+                        <div class="service-row animate-up" data-target="img-1">
+                            <div class="s-info">
+                                <span class="s-num">01</span>
+                                <h3>Tertiaire</h3>
+                            </div>
+                            <p class="s-desc">Maintenance quotidienne de bureaux et open-spaces. Discrétion absolue.</p>
+                            <div class="s-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                        </div>
+
+                        <div class="service-row animate-up" data-target="img-2">
+                            <div class="s-info">
+                                <span class="s-num">02</span>
+                                <h3>Industriel</h3>
+                            </div>
+                            <p class="s-desc">Nettoyage mécanisé, usines et logistique. Normes de sécurité strictes.</p>
+                            <div class="s-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                        </div>
+
+                        <div class="service-row animate-up" data-target="img-3">
+                            <div class="s-info">
+                                <span class="s-num">03</span>
+                                <h3>Vitrerie</h3>
+                            </div>
+                            <p class="s-desc">Toutes hauteurs, nacelles et cordistes. Clarté impeccable.</p>
+                            <div class="s-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                        </div>
+
+                        <div class="service-row animate-up" data-target="img-4">
+                            <div class="s-info">
+                                <span class="s-num">04</span>
+                                <h3>Sols Techniques</h3>
+                            </div>
+                            <p class="s-desc">Métallisation, cristallisation de marbre. Restauration des matières.</p>
+                            <div class="s-icon"><i class="fa-solid fa-arrow-right"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Visuels (Droite - Sticky) -->
+                    <div class="services-visuals animate-up">
+                        <div class="visual-container">
+                            <div class="s-img active" id="img-1" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop');"></div>
+                            <div class="s-img" id="img-2" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2670&auto=format&fit=crop');"></div>
+                            <div class="s-img" id="img-3" style="background-image: url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=2670&auto=format&fit=crop');"></div>
+                            <div class="s-img" id="img-4" style="background-image: url('https://images.unsplash.com/photo-1600607686527-6fb886090705?q=80&w=2500&auto=format&fit=crop');"></div>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="service-item">
-                    <span class="num">03</span>
-                    <h3>Vitrerie</h3>
-                    <p>Toutes hauteurs, nacelles et cordistes. Pour une clarté impeccable de vos façades.</p>
-                    <i class="fa-solid fa-arrow-right icon-hover"></i>
+            </div>
+        </section>
+
+        <!-- Section Écologie / RSE -->
+        <section id="ecology" class="ecology-section animate-up">
+            <div class="ecology-content">
+                <div class="ecology-text">
+                    <p class="label-text">ENGAGEMENT DURABLE</p>
+                    <h2>Notre Empreinte Carbone</h2>
+                    <p>Chez Bilanis Propreté, nous croyons que la propreté ne doit pas se faire au détriment de la planète. Nous avons repensé nos processus pour minimiser notre impact environnemental.</p>
+                    
+                    <ul class="eco-list">
+                        <li>
+                            <i class="fa-solid fa-leaf"></i>
+                            <div>
+                                <strong>Produits Écolabellisés</strong>
+                                <p>Utilisation exclusive de produits certifiés Écolabel Européen, biodégradables à 99%.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-recycle"></i>
+                            <div>
+                                <strong>Gestion des Déchets</strong>
+                                <p>Tri sélectif rigoureux et valorisation des déchets industriels.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-car-side"></i>
+                            <div>
+                                <strong>Mobilité Douce</strong>
+                                <p>Renouvellement de notre flotte vers des véhicules électriques et hybrides pour nos interventions urbaines.</p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-                
-                <div class="service-item">
-                    <span class="num">04</span>
-                    <h3>Sols Techniques</h3>
-                    <p>Métallisation, cristallisation de marbre, shampouinage moquette. Restauration des matières.</p>
-                    <i class="fa-solid fa-arrow-right icon-hover"></i>
+                <div class="ecology-image">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb7d5fa5?q=80&w=2613&auto=format&fit=crop" alt="Nature et Propreté">
                 </div>
             </div>
         </section>

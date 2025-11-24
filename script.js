@@ -1,53 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Custom Cursor Logic
-    const cursorDot = document.querySelector('[data-cursor-dot]');
-    const cursorOutline = document.querySelector('[data-cursor-outline]');
     
-    // Mouse Move
-    window.addEventListener('mousemove', (e) => {
-        const posX = e.clientX;
-        const posY = e.clientY;
+    // 1. Pinned Scroll Text Animation
+    const pinnedSection = document.querySelector('.pinned-scroll-section');
+    const scrollText = document.querySelector('.scroll-text');
 
-        // Dot follows immediately
-        cursorDot.style.left = `${posX}px`;
-        cursorDot.style.top = `${posY}px`;
-
-        // Outline follows with delay (simulated by CSS transition or WAAPI)
-        cursorOutline.animate({
-            left: `${posX}px`,
-            top: `${posY}px`
-        }, { duration: 500, fill: "forwards" });
-    });
-
-    // Hover Effects on Links/Buttons (Grow effect)
-    const interactables = document.querySelectorAll('a, button, .service-item');
-    interactables.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-            cursorOutline.style.transform = 'translate(-50%, -50%) scale(2.5)';
-            cursorOutline.style.backgroundColor = 'rgba(255,255,255,0.1)';
-            cursorDot.style.opacity = '0';
+    if (pinnedSection && scrollText) {
+        window.addEventListener('scroll', () => {
+            const sectionTop = pinnedSection.getBoundingClientRect().top;
+            const sectionHeight = pinnedSection.offsetHeight;
+            const windowHeight = window.innerHeight;
+            
+            // Calculate how far we are into the section
+            // We start animating when the section hits the top of the viewport (sticky starts)
+            // We end when the bottom of the section hits the bottom of the viewport (sticky ends)
+            
+            let progress = -sectionTop / (sectionHeight - windowHeight);
+            
+            // Clamp progress between 0 and 1
+            progress = Math.max(0, Math.min(1, progress));
+            
+            // Calculate translation
+            // Move from 100vw (right) to -100% (left)
+            const moveAmount = window.innerWidth + scrollText.offsetWidth;
+            const currentX = window.innerWidth - (moveAmount * progress);
+            
+            scrollText.style.transform = `translateX(${currentX}px)`;
         });
-        el.addEventListener('mouseleave', () => {
-            cursorOutline.style.transform = 'translate(-50%, -50%) scale(1)';
-            cursorOutline.style.backgroundColor = 'transparent';
-            cursorDot.style.opacity = '1';
-        });
-    });
+    }
 
-    // 2. Theme Toggle
+    // 2. Theme Toggle (Removed as per request for light theme only)
+    /* 
     const themeToggle = document.getElementById('theme-toggle');
-    const body = document.body;
-    const icon = themeToggle.querySelector('i');
-
-    themeToggle.addEventListener('click', () => {
-        const isDark = body.getAttribute('data-theme') === 'dark';
-        body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        icon.classList.toggle('fa-sun');
-        icon.classList.toggle('fa-moon');
-    });
+    ...
+    */
     
-    // Set default dark theme
-    body.setAttribute('data-theme', 'dark');
+    // Ensure light theme is default if any old preference exists
+    document.body.removeAttribute('data-theme');
 
     // 3. Scroll Animation (Fade Up)
     const observerOptions = {
@@ -86,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0.15
     });
     
-    document.querySelectorAll('.service-item, .about-content > *, .contact-grid').forEach(el => {
+    document.querySelectorAll('.service-row, .about-content > *, .contact-grid').forEach(el => {
         scrollObserver.observe(el);
     });
 
@@ -119,4 +107,25 @@ document.addEventListener('DOMContentLoaded', () => {
     
     const statsSection = document.querySelector('.stats-grid');
     if(statsSection) countObserver.observe(statsSection);
+
+    // 5. Creative Services Hover Effect
+    const serviceRows = document.querySelectorAll('.service-row');
+    const serviceImages = document.querySelectorAll('.s-img');
+
+    if (serviceRows.length > 0 && serviceImages.length > 0) {
+        serviceRows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                const targetId = row.getAttribute('data-target');
+                
+                // Remove active class from all images
+                serviceImages.forEach(img => img.classList.remove('active'));
+                
+                // Add active class to target image
+                const targetImage = document.getElementById(targetId);
+                if (targetImage) {
+                    targetImage.classList.add('active');
+                }
+            });
+        });
+    }
 });
